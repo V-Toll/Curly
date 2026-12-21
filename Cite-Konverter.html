@@ -10,7 +10,7 @@
   <!-- Favicon: v9.2 „Sigil" – wird per Skript als eingebettetes SVG erzeugt und
        folgt dem gewählten Theme (siehe Skript am Seitenende). Keine externen Dateien. -->
   <link rel="icon" type="image/svg+xml" id="faviconSvg" />
-<title>Curly – der Cite-Konverter für Wikipedia – v12.3.0</title>
+<title>Curly – der Cite-Konverter für Wikipedia – v12.3.1</title>
 
 <style>
   html{min-height:100%}
@@ -951,7 +951,7 @@ body.force-dark .theme-option{background:rgba(255,255,255,0.08);border-color:rgb
 <body class="theme-sunset">
   <div class="wrap">
     <div class="card" role="main" aria-labelledby="heading">
-      <h1 id="heading" aria-labelledby="brandTitle"><span class="brand-logo" aria-hidden="true"><svg viewBox="0 0 100 100" role="img"><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M44 20 C34 20 36 33 35 40 C34 47 30 50 24 50 C30 50 34 53 35 60 C36 67 34 80 44 80"/><path d="M56 20 C66 20 64 33 65 40 C66 47 70 50 76 50 C70 50 66 53 65 60 C64 67 66 80 56 80"/></g></svg></span><span class="title-text" id="brandTitle">Curly</span> <a href="#" id="versionBadge" class="badge" data-modal-open="changelogModal" aria-haspopup="dialog" title="Versionsverlauf">v12.3.0</a> <a href="#" id="updatePill" class="badge update-pill" data-modal-open="updateModal" aria-haspopup="dialog" title="Update verfügbar" hidden>⬆️ Update</a> <span class="header-actions"><button type="button" id="themeBtn" class="icon-btn" data-modal-open="themeModal" aria-haspopup="dialog" aria-label="Farbschema öffnen" title="Farbschema">🎨</button><button type="button" id="optionsBtn" class="icon-btn" data-modal-open="optionsModal" aria-haspopup="dialog" aria-label="Optionen öffnen" title="Optionen">⚙️</button><button type="button" id="changelogBtn" class="icon-btn" data-modal-open="changelogModal" aria-haspopup="dialog" aria-label="Versionsverlauf öffnen" title="Versionsverlauf">📜</button></span></h1>
+      <h1 id="heading" aria-labelledby="brandTitle"><span class="brand-logo" aria-hidden="true"><svg viewBox="0 0 100 100" role="img"><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M44 20 C34 20 36 33 35 40 C34 47 30 50 24 50 C30 50 34 53 35 60 C36 67 34 80 44 80"/><path d="M56 20 C66 20 64 33 65 40 C66 47 70 50 76 50 C70 50 66 53 65 60 C64 67 66 80 56 80"/></g></svg></span><span class="title-text" id="brandTitle">Curly</span> <a href="#" id="versionBadge" class="badge" data-modal-open="changelogModal" aria-haspopup="dialog" title="Versionsverlauf">v12.3.1</a> <a href="#" id="updatePill" class="badge update-pill" data-modal-open="updateModal" aria-haspopup="dialog" title="Update verfügbar" hidden>⬆️ Update</a> <span class="header-actions"><button type="button" id="themeBtn" class="icon-btn" data-modal-open="themeModal" aria-haspopup="dialog" aria-label="Farbschema öffnen" title="Farbschema">🎨</button><button type="button" id="optionsBtn" class="icon-btn" data-modal-open="optionsModal" aria-haspopup="dialog" aria-label="Optionen öffnen" title="Optionen">⚙️</button><button type="button" id="changelogBtn" class="icon-btn" data-modal-open="changelogModal" aria-haspopup="dialog" aria-label="Versionsverlauf öffnen" title="Versionsverlauf">📜</button></span></h1>
       <p class="brand-tagline">der Cite-Konverter für Wikipedia</p>
       <p class="lead">Konvertiert englische Wikipedia-Zitationsvorlagen in die passenden deutschen Vorlagen – inklusive automatischer Wikidata-Übersetzung der Wikilinks, optionaler DeepL-Übersetzung des Fließtexts sowie Subreferenzierung und Syntax-Highlighting.</p>
       <details class="routes-box" id="routesBox">
@@ -1220,6 +1220,11 @@ body.force-dark .theme-option{background:rgba(255,255,255,0.08);border-color:rgb
       <div class="modal-body cl-body">
         <p class="cl-hint">Die letzten Einträge – der vollständige Verlauf steht auf GitHub.</p>
         <ul class="cl-list">
+          <li><strong>v12.3.1 &middot; 2026-12-20</strong>
+            <ul>
+              <li>Behoben: Die DOI-Anreicherung &uuml;ber Crossref schrieb bei mehreren Vorlagen in einer Ref (oder ohne Ref) die Daten der ersten gefundenen DOI in die erste Vorlage, also wom&ouml;glich in eine fremde Quelle. Jetzt wird jede Vorlage nur mit ihrer eigenen DOI erg&auml;nzt.</li>
+            </ul>
+          </li>
           <li><strong>v12.3.0 &middot; 2026-09-30</strong>
             <ul>
               <li>Barrierefreiheit: Alle Texte erreichen in allen 38 Themes, hell wie dunkel, mindestens WCAG&nbsp;AA (4,5:1, Titel 3:1). Angepasst wurden Akzentfarben von Buttons und Badges, Titel- und Untertitelverl&auml;ufe einzelner Themes, Log-Etiketten, Platzhalter, Theme-Kacheln im Dunkelmodus und einige Hilfstexte.</li>
@@ -4530,18 +4535,24 @@ async function processWikidataLinks(text, keepDisplayNames, removeNonExisting) {
     if(!segs.length){ segs.push({ refIndex:0, innerStart:0, innerEnd:text.length, inner:text }); }
     return segs;
   }
-  // Findet die erste {{Literatur}}- ODER {{Internetquelle}}-Vorlage (klammer­sicher)
-  // und meldet die Art ('lit' bzw. 'iq') für den passenden Feld-Abgleich zurück.
-  function findTargetTemplate(inner){
-    var m = inner.match(/\{\{\s*(Literatur|Internetquelle)\b/i); if(!m) return null;
-    var open=m.index, kind=/internetquelle/i.test(m[1])?'iq':'lit';
-    var i=open, depth=0;
-    while(i<inner.length-1){
-      if(inner[i]==='{'&&inner[i+1]==='{'){depth++;i+=2;continue;}
-      if(inner[i]==='}'&&inner[i+1]==='}'){depth--;i+=2; if(depth===0) return {start:open,end:i,text:inner.slice(open,i),kind:kind}; continue;}
-      i++;
+  // Findet alle {{Literatur}}- und {{Internetquelle}}-Vorlagen (klammer­sicher) und
+  // meldet je Vorlage die Art ('lit' bzw. 'iq') für den passenden Feld-Abgleich.
+  // v12.3.1: alle statt nur der ersten – jede Vorlage wird mit IHRER eigenen DOI
+  // angereichert (vorher landete die erste DOI des Segments in der ersten Vorlage).
+  function findTargetTemplates(inner){
+    var res=[], re=/\{\{\s*(Literatur|Internetquelle)\b/gi, m;
+    while((m=re.exec(inner))){
+      var open=m.index, kind=/internetquelle/i.test(m[1])?'iq':'lit', i=open, depth=0, end=-1;
+      while(i<inner.length-1){
+        if(inner[i]==='{'&&inner[i+1]==='{'){depth++;i+=2;continue;}
+        if(inner[i]==='}'&&inner[i+1]==='}'){depth--;i+=2; if(depth===0){ end=i; break; } continue;}
+        i++;
+      }
+      if(end<0) break;
+      res.push({start:open,end:end,text:inner.slice(open,end),kind:kind});
+      re.lastIndex=end;
     }
-    return null;
+    return res;
   }
   // v12.1.0: Besteht das Segment (nahezu) nur aus der DOI? Nur dann darf der
   // Build-Modus es komplett ersetzen. Vorher wurde auch Begleittext („Müller 2019,
@@ -4556,7 +4567,6 @@ async function processWikidataLinks(text, keepDisplayNames, removeNonExisting) {
       .replace(/[\s\[\]().,;:]+/g,'');
     return rest==='';
   }
-  function hasTargetTemplate(inner){ return /\{\{\s*(Literatur|Internetquelle)\b/i.test(inner); }
   function parseTemplateKV(tplText, canonMap){
     var inner = tplText.replace(/^\s*\{\{/,'').replace(/\}\}\s*$/,'');
     var toks = splitTopLevelPipes(inner); toks.shift();
@@ -4639,7 +4649,7 @@ async function processWikidataLinks(text, keepDisplayNames, removeNonExisting) {
     var outEl=document.getElementById('outputText'); if(!outEl) return;
     var cur=outEl.value, segs=findRefSegments(cur), seg=null;
     for(var i=0;i<segs.length;i++){ if(segs[i].refIndex===st.refIndex){ seg=segs[i]; break; } }
-    var tgt=seg && findTargetTemplate(seg.inner); if(!tgt) return;
+    var tgt=seg && findTargetTemplates(seg.inner)[st.tplIndex||0]; if(!tgt) return;
     outEl.value=cur.slice(0, seg.innerStart+tgt.start)+rebuilt+cur.slice(seg.innerStart+tgt.end);
     try{ if(typeof window.updateOutputHighlight==='function') window.updateOutputHighlight(); }catch(e){}
   }
@@ -4750,15 +4760,18 @@ async function processWikidataLinks(text, keepDisplayNames, removeNonExisting) {
     }
     segs.forEach(function(seg){
       var cinfo=confByRef[seg.refIndex];
-      if(cinfo){
-        var clit=findTargetTemplate(seg.inner);
-        if(clit && clit.kind==='lit'){ tasks.push({seg:seg, doi:cinfo.doi||extractDOI(seg.inner), mode:'conference', lit:clit, info:cinfo}); return; }
+      // v12.3.1: je Zielvorlage eine Aufgabe mit der DOI aus genau dieser Vorlage.
+      var targets=findTargetTemplates(seg.inner);
+      if(targets.length){
+        targets.forEach(function(lit, ti){
+          if(ti===0 && cinfo && lit.kind==='lit'){ tasks.push({seg:seg, doi:cinfo.doi||extractDOI(lit.text), mode:'conference', lit:lit, info:cinfo, tplIndex:ti}); return; }
+          var tdoi=doEnrich && extractDOI(lit.text);
+          if(tdoi) tasks.push({seg:seg, doi:tdoi, mode:'enrich', lit:lit, tplIndex:ti});
+        });
+        return;
       }
       var doi=extractDOI(seg.inner); if(!doi) return;
-      if(hasTargetTemplate(seg.inner)){
-        var lit=findTargetTemplate(seg.inner);
-        if(lit && doEnrich) tasks.push({seg:seg, doi:doi, mode:'enrich', lit:lit});
-      } else if(doResolve){
+      if(doResolve){
         if(onlyDoi(seg.inner, doi)) tasks.push({seg:seg, doi:doi, mode:'build'});
         else {
           var whole=(segs.length===1&&seg.innerStart===0&&seg.innerEnd===text.length);
@@ -4784,7 +4797,11 @@ async function processWikidataLinks(text, keepDisplayNames, removeNonExisting) {
     }
     updateDoiProgress(tasks.length, tasks.length); hideDoiProgress();
 
-    var applied=results.slice().sort(function(a,b){ return b.task.seg.innerStart - a.task.seg.innerStart; });
+    // v12.3.1: Ersetzt wird je Aufgabe nur der Bereich ihrer Vorlage (bzw. bei build
+    // das ganze Segment), von hinten nach vorn – so bleiben mehrere Vorlagen je Ref getrennt.
+    function absStart(t){ return t.seg.innerStart + (t.lit ? t.lit.start : 0); }
+    function absEnd(t){ return t.lit ? t.seg.innerStart + t.lit.end : t.seg.innerEnd; }
+    var applied=results.slice().sort(function(a,b){ return absStart(b.task) - absStart(a.task); });
     var out=text, errors=[], totalConflicts=0, singleState=null, doiNotes=[], touchedRefs=[];
     var singleRef=(tasks.length===1);
 
@@ -4799,8 +4816,7 @@ async function processWikidataLinks(text, keepDisplayNames, removeNonExisting) {
         var cRebuilt = buildLiteratur(mergeConference(cExisting, cParams));
         if(cRebuilt===t.lit.text) return;
         touchedRefs.push(seg.refIndex);
-        var cInner = seg.inner.slice(0, t.lit.start)+cRebuilt+seg.inner.slice(t.lit.end);
-        out = out.slice(0, seg.innerStart) + cInner + out.slice(seg.innerEnd);
+        out = out.slice(0, absStart(t)) + cRebuilt + out.slice(absEnd(t));
         doiNotes.push({ refIndex:seg.refIndex, current:cRebuilt, alt:t.lit.text, appliedFlag:false, tag:'Crossref',
           text:ckT('cite conference per Crossref ergänzt (','cite conference enriched via Crossref (')+(t.doi?'DOI '+t.doi:ckT('Treffer über Titel + Autor: ','match by title + author: ')+(r.msg.DOI||'?'))+ckT(') – stattdessen einfache Konvertierung',') – use plain conversion instead') });
         return;
@@ -4814,7 +4830,7 @@ async function processWikidataLinks(text, keepDisplayNames, removeNonExisting) {
         var bKind = fmt==='lit' ? 'lit' : (fmt==='iq' ? 'iq' : (isWebType(r.msg.type||'') ? 'iq' : 'lit'));
         var bCfg = kindCfg(bKind);
         var builtStr = bCfg.build(bCfg.toParams(r.msg, options));
-        out = out.slice(0, seg.innerStart) + builtStr + out.slice(seg.innerEnd);
+        out = out.slice(0, absStart(t)) + builtStr + out.slice(absEnd(t));
         // Log-Hinweis: alternatives Zielformat anbieten (Literatur <-> Internetquelle)
         var otherKind = (bKind==='iq') ? 'lit' : 'iq';
         var oCfg = kindCfg(otherKind);
@@ -4830,10 +4846,9 @@ async function processWikidataLinks(text, keepDisplayNames, removeNonExisting) {
         var merged = mergeEnrich(existing, crParams, eCfg.abrufKey);
         totalConflicts += merged.conflicts.length;
         var rebuilt = eCfg.build(merged.finalParams);
-        var newInner = seg.inner.slice(0, t.lit.start)+rebuilt+seg.inner.slice(t.lit.end);
-        out = out.slice(0, seg.innerStart) + newInner + out.slice(seg.innerEnd);
+        out = out.slice(0, absStart(t)) + rebuilt + out.slice(absEnd(t));
         if(singleRef && merged.conflicts.length){
-          singleState={ refIndex:seg.refIndex, lit:t.lit, existingParams:existing, crParams:crParams, conflicts:merged.conflicts, kind:t.lit.kind };
+          singleState={ refIndex:seg.refIndex, tplIndex:t.tplIndex||0, lit:t.lit, existingParams:existing, crParams:crParams, conflicts:merged.conflicts, kind:t.lit.kind };
         }
       }
     });

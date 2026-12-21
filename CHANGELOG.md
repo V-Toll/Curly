@@ -4,6 +4,10 @@ Alle nennenswerten Änderungen am *Cite-Konverter für Wikipedia* – neueste Ve
 
 Benannte Minor-Versionen (mit Codename) sind Funktions-Releases, Patches betreffen Fehlerbehebungen und Robustheit. Mehrere kleine, am selben Tag entstandene Patches sind zu Bereichen zusammengefasst (z. B. `v4.0 – v4.0.10`).
 
+## v12.3.1 (2026-12-20)
+
+- Behoben: Die Crossref-Anreicherung ordnete DOIs falsch zu. Sie nahm je Ref (ohne `<ref>`: im ganzen Text) die erste gefundene DOI und schrieb deren Daten in die erste `{{Literatur}}`/`{{Internetquelle}}`. Standen dort mehrere Vorlagen, bekam eine Quelle ohne DOI Autor, Band, DOI usw. einer anderen Quelle, und die Vorlage mit der DOI blieb unergänzt. Jetzt wird jede Vorlage mit der DOI aus genau dieser Vorlage angereichert, auch mehrere Vorlagen in einer Ref. Die Auswahl „Ausgewählte übernehmen“ im Crossref-Abgleich ersetzt ebenfalls die richtige Vorlage.
+
 ## v12.3.0 (2026-09-30)
 
 **Barrierefreiheit: Kontrast**

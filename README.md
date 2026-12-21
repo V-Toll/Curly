@@ -196,7 +196,7 @@ Der Konverter nutzt lokales Caching (365 Tage für Wikidata-Übersetzungen, Redi
 
 ## 📦 Version & Changelog
 
-Aktuelle Version: **v12.3.0**. Den vollständigen Verlauf findest du in der [CHANGELOG.md](CHANGELOG.md) sowie direkt im Tool über das **📜**-Symbol.
+Aktuelle Version: **v12.3.1**. Den vollständigen Verlauf findest du in der [CHANGELOG.md](CHANGELOG.md) sowie direkt im Tool über das **📜**-Symbol.
 
 ## 📄 Lizenz
 
