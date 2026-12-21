@@ -10,7 +10,7 @@
   <!-- Favicon: v9.2 „Sigil" – wird per Skript als eingebettetes SVG erzeugt und
        folgt dem gewählten Theme (siehe Skript am Seitenende). Keine externen Dateien. -->
   <link rel="icon" type="image/svg+xml" id="faviconSvg" />
-<title>Curly – der Cite-Konverter für Wikipedia – v12.3.1</title>
+<title>Curly – der Cite-Konverter für Wikipedia – v12.3.2</title>
 
 <style>
   html{min-height:100%}
@@ -951,7 +951,7 @@ body.force-dark .theme-option{background:rgba(255,255,255,0.08);border-color:rgb
 <body class="theme-sunset">
   <div class="wrap">
     <div class="card" role="main" aria-labelledby="heading">
-      <h1 id="heading" aria-labelledby="brandTitle"><span class="brand-logo" aria-hidden="true"><svg viewBox="0 0 100 100" role="img"><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M44 20 C34 20 36 33 35 40 C34 47 30 50 24 50 C30 50 34 53 35 60 C36 67 34 80 44 80"/><path d="M56 20 C66 20 64 33 65 40 C66 47 70 50 76 50 C70 50 66 53 65 60 C64 67 66 80 56 80"/></g></svg></span><span class="title-text" id="brandTitle">Curly</span> <a href="#" id="versionBadge" class="badge" data-modal-open="changelogModal" aria-haspopup="dialog" title="Versionsverlauf">v12.3.1</a> <a href="#" id="updatePill" class="badge update-pill" data-modal-open="updateModal" aria-haspopup="dialog" title="Update verfügbar" hidden>⬆️ Update</a> <span class="header-actions"><button type="button" id="themeBtn" class="icon-btn" data-modal-open="themeModal" aria-haspopup="dialog" aria-label="Farbschema öffnen" title="Farbschema">🎨</button><button type="button" id="optionsBtn" class="icon-btn" data-modal-open="optionsModal" aria-haspopup="dialog" aria-label="Optionen öffnen" title="Optionen">⚙️</button><button type="button" id="changelogBtn" class="icon-btn" data-modal-open="changelogModal" aria-haspopup="dialog" aria-label="Versionsverlauf öffnen" title="Versionsverlauf">📜</button></span></h1>
+      <h1 id="heading" aria-labelledby="brandTitle"><span class="brand-logo" aria-hidden="true"><svg viewBox="0 0 100 100" role="img"><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M44 20 C34 20 36 33 35 40 C34 47 30 50 24 50 C30 50 34 53 35 60 C36 67 34 80 44 80"/><path d="M56 20 C66 20 64 33 65 40 C66 47 70 50 76 50 C70 50 66 53 65 60 C64 67 66 80 56 80"/></g></svg></span><span class="title-text" id="brandTitle">Curly</span> <a href="#" id="versionBadge" class="badge" data-modal-open="changelogModal" aria-haspopup="dialog" title="Versionsverlauf">v12.3.2</a> <a href="#" id="updatePill" class="badge update-pill" data-modal-open="updateModal" aria-haspopup="dialog" title="Update verfügbar" hidden>⬆️ Update</a> <span class="header-actions"><button type="button" id="themeBtn" class="icon-btn" data-modal-open="themeModal" aria-haspopup="dialog" aria-label="Farbschema öffnen" title="Farbschema">🎨</button><button type="button" id="optionsBtn" class="icon-btn" data-modal-open="optionsModal" aria-haspopup="dialog" aria-label="Optionen öffnen" title="Optionen">⚙️</button><button type="button" id="changelogBtn" class="icon-btn" data-modal-open="changelogModal" aria-haspopup="dialog" aria-label="Versionsverlauf öffnen" title="Versionsverlauf">📜</button></span></h1>
       <p class="brand-tagline">der Cite-Konverter für Wikipedia</p>
       <p class="lead">Konvertiert englische Wikipedia-Zitationsvorlagen in die passenden deutschen Vorlagen – inklusive automatischer Wikidata-Übersetzung der Wikilinks, optionaler DeepL-Übersetzung des Fließtexts sowie Subreferenzierung und Syntax-Highlighting.</p>
       <details class="routes-box" id="routesBox">
@@ -1220,6 +1220,12 @@ body.force-dark .theme-option{background:rgba(255,255,255,0.08);border-color:rgb
       <div class="modal-body cl-body">
         <p class="cl-hint">Die letzten Einträge – der vollständige Verlauf steht auf GitHub.</p>
         <ul class="cl-list">
+          <li><strong>v12.3.2 &middot; 2026-12-20</strong>
+            <ul>
+              <li>Behoben: Deutsche Titel wie &bdquo;Pressemitteilung der Stadt Hamburg&ldquo; wurden als Englisch erkannt und bekamen <code>sprache=en</code>.</li>
+              <li>Behoben: Eine DOI neben der Vorlage in derselben Ref (<code>{{cite journal &hellip;}} doi:10.&hellip;</code>) wird wieder zur Crossref-Erg&auml;nzung genutzt.</li>
+            </ul>
+          </li>
           <li><strong>v12.3.1 &middot; 2026-12-20</strong>
             <ul>
               <li>Behoben: Die DOI-Anreicherung &uuml;ber Crossref schrieb bei mehreren Vorlagen in einer Ref (oder ohne Ref) die Daten der ersten gefundenen DOI in die erste Vorlage, also wom&ouml;glich in eine fremde Quelle. Jetzt wird jede Vorlage nur mit ihrer eigenen DOI erg&auml;nzt.</li>
@@ -1475,8 +1481,12 @@ var IQ_ORDER = ['autor','url','titel','titelerg','werk','hrsg','datum','seiten',
     const t = String(text).toLowerCase();
     const score = {};
     Object.keys(LANG_WORDS).forEach(function(l){ score[l] = (t.match(LANG_WORDS[l]) || []).length; });
-    const enHits = (t.match(/\b(the|and|of|to|with|for|from|in|is|this|that|on|at|by|are|were|has|have|how|why|what|when|who|new|after|about|over|into|your|our|their|its|says|said|guide|review|news|daily|times)\b/g) || []).length;
-    score.en = enHits || (looksEnglish(t) ? 1 : 0);
+    // v12.3.2: „in“ entfernt – auch deutsch („Ausstellung in der Kunsthalle“ wurde en).
+    const enHits = (t.match(/\b(the|and|of|to|with|for|from|is|this|that|on|at|by|are|were|has|have|how|why|what|when|who|new|after|about|over|into|your|our|their|its|says|said|guide|review|news|daily|times)\b/g) || []).length;
+    // v12.3.2: looksEnglish (prüft auch Teilwörter wie „press“ in „Pressemitteilung“)
+    // nur als Rückfall, wenn keine andere Sprache Treffer hat.
+    const otherHits = Object.keys(score).some(function(l){ return score[l] > 0; });
+    score.en = enHits || (!otherHits && looksEnglish(t) ? 1 : 0);
     let best = '', bestN = 0;
     ['en','de','fr','es','it','nl'].forEach(function(l){ if(score[l] > bestN){ best = l; bestN = score[l]; } });
     return best;
@@ -4763,9 +4773,12 @@ async function processWikidataLinks(text, keepDisplayNames, removeNonExisting) {
       // v12.3.1: je Zielvorlage eine Aufgabe mit der DOI aus genau dieser Vorlage.
       var targets=findTargetTemplates(seg.inner);
       if(targets.length){
+        // v12.3.2: Bei genau einer Vorlage gilt auch eine DOI daneben in der Ref
+        // („{{cite journal …}} doi:10.…“) – sie kann nur zu dieser Vorlage gehören.
+        var segDoi = targets.length===1 ? extractDOI(seg.inner) : '';
         targets.forEach(function(lit, ti){
-          if(ti===0 && cinfo && lit.kind==='lit'){ tasks.push({seg:seg, doi:cinfo.doi||extractDOI(lit.text), mode:'conference', lit:lit, info:cinfo, tplIndex:ti}); return; }
-          var tdoi=doEnrich && extractDOI(lit.text);
+          if(ti===0 && cinfo && lit.kind==='lit'){ tasks.push({seg:seg, doi:cinfo.doi||extractDOI(lit.text)||segDoi, mode:'conference', lit:lit, info:cinfo, tplIndex:ti}); return; }
+          var tdoi=doEnrich && (extractDOI(lit.text) || segDoi);
           if(tdoi) tasks.push({seg:seg, doi:tdoi, mode:'enrich', lit:lit, tplIndex:ti});
         });
         return;

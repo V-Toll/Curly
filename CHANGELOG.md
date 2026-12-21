@@ -4,6 +4,11 @@ Alle nennenswerten Änderungen am *Cite-Konverter für Wikipedia* – neueste Ve
 
 Benannte Minor-Versionen (mit Codename) sind Funktions-Releases, Patches betreffen Fehlerbehebungen und Robustheit. Mehrere kleine, am selben Tag entstandene Patches sind zu Bereichen zusammengefasst (z. B. `v4.0 – v4.0.10`).
 
+## v12.3.2 (2026-12-20)
+
+- Behoben: Die Spracherkennung aus v12.1.0 hielt deutsche Titel oft für Englisch. Die englische Rückfallprüfung erkennt auch Teilwörter („press“ in „Pressemitteilung“, „news“, „times“) und zählte selbst dann, wenn eine andere Sprache Treffer hatte; dazu zählte das auch deutsche „in“ als englisches Wort. „Pressemitteilung der Stadt Hamburg“ ergab dadurch `sprache=en` statt keiner Angabe. Die Rückfallprüfung greift jetzt nur noch ohne andere Treffer, „in“ zählt nicht mehr für Englisch.
+- Behoben: Seit v12.3.1 wurde eine DOI, die in der Ref neben der Vorlage steht (`{{cite journal …}} doi:10.…`), für die Crossref-Ergänzung ignoriert. Bei genau einer Vorlage in der Ref wird diese DOI wieder genutzt.
+
 ## v12.3.1 (2026-12-20)
 
 - Behoben: Die Crossref-Anreicherung ordnete DOIs falsch zu. Sie nahm je Ref (ohne `<ref>`: im ganzen Text) die erste gefundene DOI und schrieb deren Daten in die erste `{{Literatur}}`/`{{Internetquelle}}`. Standen dort mehrere Vorlagen, bekam eine Quelle ohne DOI Autor, Band, DOI usw. einer anderen Quelle, und die Vorlage mit der DOI blieb unergänzt. Jetzt wird jede Vorlage mit der DOI aus genau dieser Vorlage angereichert, auch mehrere Vorlagen in einer Ref. Die Auswahl „Ausgewählte übernehmen“ im Crossref-Abgleich ersetzt ebenfalls die richtige Vorlage.
